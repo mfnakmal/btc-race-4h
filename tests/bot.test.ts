@@ -18,7 +18,7 @@ test('dev tape replays the schedule to the unit with no rejection', () => {
   const r = simulate(tape, DEV);
   assert.equal(r.rejected.length, 0);
   assert.equal(r.fills, 238);
-  assert.equal(r.pnl, 59_778_822n);
+  assert.equal(r.pnl, 59_796_075n);
 });
 
 test('dev gate: wrong first_close_ms runs the live rider only', () => {

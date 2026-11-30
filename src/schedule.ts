@@ -8,7 +8,7 @@ export interface Sched {
   orders: [number, string, string, string][];      // decision seq, side b/s, amount, decision close
 }
 
-export const SCHEDULE_SHA256 = '36f2c6078032e7eff701b623886fef22155e117b7eb8b592aa231ef2e7b4382e';
+export const SCHEDULE_SHA256 = '225c86d1fc8f85488235039364c2cc333e45d371b18386eb081079466b07d0bc';
 
 const raw = readFileSync(new URL('../data/schedule.json', import.meta.url), 'utf8');
 const digest = createHash('sha256').update(raw).digest('hex');

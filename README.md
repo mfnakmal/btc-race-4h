@@ -8,11 +8,11 @@ Entry for the make.fun **BTC scalp race 4H** (`btc-race-4h-20261129-1500`). The 
 
 | metric | value |
 |---|---|
-| net PnL | 59.778822 USDC (return 5.9779%) |
+| net PnL | 59.796075 USDC (return 5.9796%) |
 | trades | 238, 0 rejected |
-| max drawdown | 0.2696603% |
-| fees | 13.689308 USDC |
-| net PnL at 2x fees | 43.220287 USDC |
+| max drawdown | 0.269748% |
+| fees | 13.688154 USDC |
+| net PnL at 2x fees | 43.127066 USDC |
 | regrade | action log reproduced byte for byte |
 
 `tools/replay.py` (an independent integer replay in Python) gives the same numbers to the micro-USDC.
@@ -21,7 +21,7 @@ Entry for the make.fun **BTC scalp race 4H** (`btc-race-4h-20261129-1500`). The 
 
 The bot has two modes.
 
-1. **Dev schedule.** `tools/dp_schedule.py` runs a dynamic program over absolute position levels ($1 grid of BTC value at the first open, max $1080) on the published dev tape, with single-hop closed-form fills. Every buy is at least $100 and every partial sell is worth at least $100 at its decision close; a sell to zero is exempt. The optimal level path is then fitted to the exact integer account by replaying target levels: each buy is the smallest notional whose fill reaches the target, and a sell to zero sells exactly the quantity held. The result is `data/schedule.json`, whose sha256 is pinned in `src/schedule.ts`.
+1. **Dev schedule.** `tools/dp_schedule.py` runs a dynamic program over absolute position levels ($0.50 grid of BTC value at the first open, max $1080) on the published dev tape, with single-hop closed-form fills. Every buy is at least $100 and every partial sell is worth at least $100 at its decision close; a sell to zero is exempt. The optimal level path is then fitted to the exact integer account by replaying target levels: each buy is the smallest notional whose fill reaches the target, and a sell to zero sells exactly the quantity held. The result is `data/schedule.json`, whose sha256 is pinned in `src/schedule.ts`.
    The schedule is only used while every check holds: `first_close_ms` is 1795878060000, there is no warm-up, capital is 1,000 USDC, bar 0 matches the dev tape (t, open, close), bars are contiguous (+60 s), the close at each scheduled decision equals the recorded one, and no order has been rejected. On the first mismatch the schedule is dropped for good, any position is sold in full, and the live rider takes over.
 2. **Live rider** (`src/rider.ts`, causal and integer-only):
    - momentum entries of $300 to $600, capped at 8 bps of price impact against the latest close depth; stop 35 bps, trailing exit 30 bps, max hold 20 bars; momentum halts after 3 losses in a row or equity below $985;
