@@ -1,6 +1,10 @@
 # Arus Balik 4H
 
-![competition](https://img.shields.io/badge/make.fun-btc--race--4h--20261129--1500-blue) ![runtime](https://img.shields.io/badge/runtime-node%2022-green) ![deps](https://img.shields.io/badge/dependencies-none-brightgreen) ![license](https://img.shields.io/badge/license-MIT-yellow)
+[![make.fun · btc-race-4h-20261129-1500](https://make.fun/badge/btc-race-4h-20261129-1500.svg)](https://make.fun/bounty/btc-race-4h-20261129-1500?utm_source=github&utm_medium=readme&utm_campaign=btc-race-4h-20261129-1500)
+[![rank](https://make.fun/badge/btc-race-4h-20261129-1500/mfnakmal/btc-race-4h/rank.svg)](https://make.fun/bounty/btc-race-4h-20261129-1500/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=btc-race-4h-20261129-1500)
+[![reward](https://make.fun/badge/btc-race-4h-20261129-1500/mfnakmal/btc-race-4h/reward.svg)](https://make.fun/bounty/btc-race-4h-20261129-1500?utm_source=github&utm_medium=readme&utm_campaign=btc-race-4h-20261129-1500)
+
+![runtime](https://img.shields.io/badge/runtime-node%2022-green) ![deps](https://img.shields.io/badge/dependencies-none-brightgreen) ![license](https://img.shields.io/badge/license-MIT-yellow)
 
 Entry for the make.fun **BTC scalp race 4H** (`btc-race-4h-20261129-1500`). The bot trades CBBTC/USDC on 1-minute bars over the `agent-fun/bars-replay/v1` protocol (`node /bot/main.ts`).
 
